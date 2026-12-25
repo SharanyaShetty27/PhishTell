@@ -3,6 +3,11 @@ name = "phishtell"
 version = "1.0.0"
 description = "Checks links, messages and QR codes for signs of phishing, and explains why"
 requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.1,<4",
+    "gunicorn>=23,<26; sys_platform != 'win32'",
+    "tldextract>=5.3,<6",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
