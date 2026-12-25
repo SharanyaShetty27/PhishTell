@@ -2,6 +2,8 @@
 
 **See the tell before you click.** PhishTell inspects links, whole messages and QR codes for signs of phishing, shows where they really lead, and explains every warning. It never opens the link.
 
+**[Try it live](https://phishtell.vercel.app)**
+
 ![A fake bank link rated high risk, with the real site name highlighted](docs/screenshot.png)
 
 ## Features
@@ -99,12 +101,12 @@ All are optional environment variables.
 | `PHISHTELL_CHECK_AGE` | off | Set to `1` to look up when a domain was registered. Sends only the domain name to rdap.org |
 | `PHISHTELL_BLOCKLIST` | `blocklist.txt` | Known phishing domains, created by `python -m tools.update_blocklist` |
 | `PHISHTELL_SCANS_PER_MINUTE` | `40` | Limit for each visitor |
-| `PHISHTELL_BEHIND_PROXY` | off | Set to `1` on hosts such as Render, so limits apply to each visitor |
+| `PHISHTELL_BEHIND_PROXY` | off | Set to `1` on hosts such as Vercel, so limits apply to each visitor |
 | `PHISHTELL_DEBUG` | off | Set to `1` for local development only |
 
 ## Deploy
 
-PhishTell needs a host that runs Python. `render.yaml` holds settings for Render, and the `Dockerfile` works on any container host.
+The live site runs on Vercel, which redeploys on every push to `main`. Set `PHISHTELL_BEHIND_PROXY` to `1` there. The `Dockerfile` works on any container host.
 
 ## Development
 

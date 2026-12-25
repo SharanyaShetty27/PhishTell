@@ -24,7 +24,7 @@ def create_app(**settings) -> Flask:
     app.config.update(settings)
 
     if os.environ.get("PHISHTELL_BEHIND_PROXY") == "1":
-        # Hosts such as Render pass the visitor's address on in a header. Only trust it there.
+        # Hosts such as Vercel pass the visitor's address on in a header. Only trust it there.
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 
     app.extensions["limiter"] = RateLimiter(app.config["SCANS_PER_MINUTE"])
