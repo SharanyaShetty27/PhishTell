@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "PhishTell",
+  "version": "1.0.0",
+  "description": "Check a link for signs of phishing before you open it.",
+  "permissions": ["activeTab", "contextMenus", "storage"],
+  "host_permissions": ["http://127.0.0.1:5000/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Check this page with PhishTell" },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

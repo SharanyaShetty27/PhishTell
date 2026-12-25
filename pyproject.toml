@@ -1,0 +1,23 @@
+[project]
+name = "phishtell"
+version = "1.0.0"
+description = "Checks links, messages and QR codes for signs of phishing, and explains why"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["E501", "UP017"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+"phishtell/scanner/online.py" = ["S310"]
+"tools/*" = ["S310", "S311"]
+"phishtell/scanner/rules.py" = ["RUF001"]

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Practice spotting phishing | PhishTell{% endblock %}
+{% block content %}
+<section class="band">
+  <div class="wrap intro">
+    <h1>Can you spot the fake?</h1>
+    <p>Eight links, some real and some made up for this quiz. Decide before you see the answer.</p>
+  </div>
+</section>
+<section class="wrap" id="quiz" aria-live="polite"><p>Loading…</p></section>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/practice.js') }}"></script>
+{% endblock %}

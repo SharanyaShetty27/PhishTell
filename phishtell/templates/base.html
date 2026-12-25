@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}PhishTell: check a link before you open it{% endblock %}</title>
+    <meta name="description" content="Check links, messages and QR codes for signs of phishing, and see exactly why they look risky.">
+    <link rel="icon" href="{{ url_for('static', filename='icon.svg', v=2) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="{{ url_for('pages.home') }}">
+          <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="20" height="32">
+          PhishTell
+        </a>
+        <nav aria-label="Main">
+          {% for endpoint, name in [('pages.home', 'Check'), ('pages.practice', 'Practice'), ('pages.how_it_works', 'How it works')] %}
+          <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ name }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+    <main id="main">{% block content %}{% endblock %}</main>
+    <footer>
+      <p class="wrap">PhishTell gives guidance, not guarantees. If you've lost money to a scam in India, call 1930 or report it at cybercrime.gov.in.</p>
+    </footer>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

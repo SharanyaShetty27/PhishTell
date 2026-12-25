@@ -1,0 +1,23 @@
+{
+  "phishing": {
+    "links": 4101,
+    "rules_flagged": 0.178,
+    "rules_high": 0.0117,
+    "flagged": 0.9034,
+    "high": 0.1765
+  },
+  "ordinary": {
+    "links": 6977,
+    "rules_flagged": 0.0036,
+    "rules_high": 0.0001,
+    "flagged": 0.013,
+    "high": 0.0003
+  },
+  "homepages": {
+    "links": 2903,
+    "rules_flagged": 0.0017,
+    "rules_high": 0.0,
+    "flagged": 0.0096,
+    "high": 0.0003
+  }
+}

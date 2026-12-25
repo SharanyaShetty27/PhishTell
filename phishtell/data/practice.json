@@ -1,0 +1,18 @@
+[
+  {"link": "https://www.onlinesbi.sbi", "from": "SMS: “View your account statement”", "phishing": false,
+   "why": "This is State Bank of India's own site. SBI runs the whole .sbi ending. Still, typing the address yourself is safer than tapping a link in an SMS."},
+  {"link": "https://paypa1-support.com/login", "from": "Email: “Your account is limited”", "phishing": true,
+   "why": "Look closely: “paypa1” ends in the number 1, not the letter L."},
+  {"link": "https://hdfcbank.com.verify-account.top/kyc", "from": "SMS: “Your netbanking will be blocked today”", "phishing": true,
+   "why": "Read the site name from the end. It belongs to verify-account.top. The bank's name is only a label in front."},
+  {"link": "https://accounts.google.com/signin", "from": "You clicked “Sign in” on YouTube", "phishing": false,
+   "why": "The real site is google.com. “accounts” in front is a normal part of it, and “signin” alone isn't a warning."},
+  {"link": "https://www.icici.bank.in", "from": "A search result", "phishing": false,
+   "why": "Only licensed Indian banks can register a .bank.in address, so this is a strong sign."},
+  {"link": "https://amazon.in@offer-day.xyz/iphone", "from": "WhatsApp forward: “90% off, today only”", "phishing": true,
+   "why": "Browsers ignore everything before the @. This opens offer-day.xyz, not Amazon."},
+  {"link": "https://bit.ly/3xKyc9", "from": "SMS from an unknown number", "phishing": true,
+   "why": "A short link hides where it goes. From an unknown sender, treat it as unsafe until you know the full address."},
+  {"link": "http://electricity-bill.info/pay/update.apk", "from": "SMS: “Power will be cut tonight at 9.30”", "phishing": true,
+   "why": "It downloads an Android app from outside the Play Store. Fake electricity messages use such apps to read your OTPs."}
+]

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}How it works | PhishTell{% endblock %}
+{% macro percent(value) %}{{ "%.1f"|format(value * 100) }}%{% endmacro %}
+{% macro bar(name, value, tone) %}
+<div class="bar">
+  <span>{{ name }}</span>
+  <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10" /><rect class="{{ tone }}" width="{{ value * 100 }}" height="10" /></svg>
+  <strong>{{ percent(value) }}</strong>
+</div>
+{% endmacro %}
+{% block content %}
+<section class="band">
+  <div class="wrap intro">
+    <h1>How PhishTell decides</h1>
+    <p>Two parts work together. Rules explain exactly what is wrong. A machine learning model notices patterns the rules miss.</p>
+  </div>
+</section>
+
+<section class="part wrap">
+  <h2>How well it works</h2>
+  <div>
+    <p>We tested the whole scanner on {{ "{:,}".format(results.phishing.links + results.ordinary.links) }} links from website owners that the model had never seen. “Flagged” means a result of “Be careful” or “High risk”.</p>
+    <div class="bars">
+      {{ bar("Phishing flagged by rules alone", results.phishing.rules_flagged, "good") }}
+      {{ bar("Phishing flagged by both", results.phishing.flagged, "good") }}
+      {{ bar("Ordinary links flagged by mistake", results.ordinary.flagged, "bad") }}
+      {{ bar("Homepages flagged by mistake", results.homepages.flagged, "bad") }}
+    </div>
+    <p>The test links date from 2019, and phishing changes quickly. Expect real results to be lower today, and treat these numbers as a comparison between methods rather than a promise.</p>
+  </div>
+</section>
+
+<section class="part wrap">
+  <h2>What the rules look for</h2>
+  <div>
+    <ul>
+      <li><strong>Copied brands.</strong> Swapped letters such as <code>paypa1</code>, letters from other alphabets, one-letter typos, and names added to an unrelated site. The list covers {{ brand_count }} brands, including Indian banks, UPI apps and government services.</li>
+      <li><strong>Hidden destinations.</strong> Text before an @, short links, disguised IP addresses and links that forward you elsewhere.</li>
+      <li><strong>Pressure and lures.</strong> Words such as “verify” and “KYC” count for more in a site's name than in a page address.</li>
+      <li><strong>Risky pages.</strong> App downloads, hacked site folders and pages anyone can publish for free.</li>
+      <li><strong>Pushy messages.</strong> Threats, deadlines, prizes, and requests for an OTP or PIN.</li>
+    </ul>
+    <p>Official addresses are recognised first, so a long sign-in link on a real bank's site isn't marked down. Endings such as <code>.bank.in</code> and <code>.gov.in</code>, which only checked organisations can register, count as a good sign.</p>
+  </div>
+</section>
+
+<section class="part wrap">
+  <h2>What the model does</h2>
+  <div>
+    <p>It is a logistic regression model trained on {{ "{:,}".format(model.links_train) }} addresses. It reads short letter patterns and simple counts, such as length and digits. We left out <code>http</code> and <code>www</code> on purpose: in older data they give phishing away too easily, and scam sites use <code>https</code> today.</p>
+    <p>The model can raise a result to “Be careful”, but it can't reach “High risk” without a rule agreeing.</p>
+  </div>
+</section>
+
+<section class="part wrap">
+  <h2>What it can't do</h2>
+  <div>
+    <ul>
+      <li>It doesn't open links, so it can't see what a page contains or where a short link ends.</li>
+      <li>A normal-looking address can still be a scam, especially on a hacked site.</li>
+      <li>Real sites are sometimes flagged, mostly smaller ones with sign-in pages.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part wrap">
+  <h2>Your privacy</h2>
+  <div>
+    <p>Links and messages are checked in memory and aren't saved. QR pictures are read in your browser. Recent checks stay in your browser until you clear them.{% if config.CHECK_AGE %} This site also looks up when a domain was registered, which sends only the domain name to a public registry.{% endif %}</p>
+  </div>
+</section>
+{% endblock %}

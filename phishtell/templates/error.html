@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong | PhishTell{% endblock %}
+{% block content %}
+<section class="band">
+  <div class="wrap intro">
+    <h1>{{ message }}</h1>
+    <p><a href="{{ url_for('pages.home') }}">Go back to the checker</a></p>
+  </div>
+</section>
+{% endblock %}

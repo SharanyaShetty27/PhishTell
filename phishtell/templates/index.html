@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <section class="intro">
+    <h1>Check a link before you open it</h1>
+    <p>Paste a link, a whole message or a QR code. PhishTell shows where it really goes and what looks wrong. It never opens the link.</p>
+  </section>
+
+  <section class="panel" aria-label="Checker">
+    <div class="tabs" role="tablist" aria-label="What to check">
+      <button role="tab" id="tab-link" aria-controls="pane-link" aria-selected="true">Link</button>
+      <button role="tab" id="tab-message" aria-controls="pane-message" aria-selected="false" tabindex="-1">Message</button>
+      <button role="tab" id="tab-qr" aria-controls="pane-qr" aria-selected="false" tabindex="-1">QR code</button>
+    </div>
+
+    <form id="pane-link" role="tabpanel" aria-labelledby="tab-link">
+      <label class="visually-hidden" for="link-input">Link</label>
+      <div class="field">
+        <input id="link-input" type="text" inputmode="url" maxlength="2048" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="primary" type="submit">Check link</button>
+      </div>
+      <p class="examples">Try an example:
+        <button type="button" data-example="https://paypa1-support.com/login">Lookalike name</button>
+        <button type="button" data-example="https://hdfcbank.com.verify-account.top/kyc">Fake bank</button>
+        <button type="button" data-example="https://www.icici.bank.in">Real bank</button>
+      </p>
+    </form>
+
+    <form id="pane-message" role="tabpanel" aria-labelledby="tab-message" hidden>
+      <label for="message-input">SMS, WhatsApp message or email</label>
+      <textarea id="message-input" rows="6" maxlength="10000" placeholder="Paste the whole message here" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="primary" type="submit">Check message</button>
+        <button type="button" id="message-example" class="plain">Use an example</button>
+      </div>
+    </form>
+
+    <form id="pane-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+      <label class="drop" for="qr-input" id="qr-drop">
+        <strong>Choose a picture of a QR code</strong>
+        <span>You can also drop it here or paste a screenshot. The picture stays on your device.</span>
+      </label>
+      <input id="qr-input" type="file" accept="image/*">
+    </form>
+
+    <p id="status" role="status"></p>
+    <p id="error" role="alert" hidden></p>
+  </section>
+
+  <figure class="specimen">
+    <svg viewBox="0 0 480 318" role="img" aria-label="Example of a fake link: paypa1.com. A red ring marks the 1, with the note: The number 1, not the letter L.">
+      <g transform="rotate(2 240 159)">
+        <rect class="paper" x="14" y="14" width="452" height="290" />
+        <text class="specimen-link" x="25" y="128">paypa<tspan dx="11">1</tspan><tspan dx="11">.com</tspan></text>
+        <path class="pen" d="M270 65C247 58 232 82 232 108S246 151 262 150 290 129 289 103 276 62 251 69" />
+        <path class="pen" d="M264 151C269 176 258 194 234 205" />
+        <text class="specimen-note" x="240" y="232" text-anchor="middle">The number 1, not the letter L</text>
+        <path class="rule" d="M28 258H452" />
+        <text class="specimen-caption" x="28" y="286">Example of a fake link</text>
+      </g>
+    </svg>
+  </figure>
+</div>
+
+<div class="wrap" id="result" tabindex="-1" hidden></div>
+
+<section class="recent wrap" id="recent" hidden>
+  <div class="heading">
+    <h2>Recent checks</h2>
+    <button type="button" class="plain" id="clear-history">Clear</button>
+  </div>
+  <ul id="history"></ul>
+  <p class="quiet">Kept only in this browser.</p>
+</section>
+
+<section class="habits">
+  <div class="wrap">
+    <h2>Three habits that stop most scams</h2>
+    <ol>
+      <li><strong>Read the name from the end.</strong> In <code>hdfcbank.com.verify-account.top</code> the real site is <code>verify-account.top</code>.</li>
+      <li><strong>Go there yourself.</strong> Open the company's app or type its address instead of tapping the link.</li>
+      <li><strong>Never enter a PIN to receive money.</strong> A UPI PIN only ever sends it.</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/jsQR.js') }}" defer></script>
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
